@@ -1,0 +1,749 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#082b4b">
+<title>Tình huống 01 – Say nắng, say nóng</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#edf3ef;color:#17372b;font:16px/1.55 Arial,sans-serif}header{background:linear-gradient(135deg,#08254b,#125b8a);color:white;text-align:center;padding:24px 16px;border-bottom:4px solid #eac44b}header img{width:78px;height:78px;object-fit:contain}h1{font-size:clamp(23px,5vw,38px);color:#ffdf60;margin:8px 0}h2{font-size:clamp(20px,4vw,30px);margin:8px 0}main{max-width:950px;margin:auto;padding:16px 16px 100px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}button,input,a{font:inherit}button{cursor:pointer;border:0} .tile,article,details,.search{background:white;border:1px solid #dce7df;border-radius:16px;padding:16px;box-shadow:0 4px 15px #153d1910}.tile{text-align:left;color:var(--c);border-top:4px solid var(--c);min-height:130px}.tile strong{display:block;font-size:32px}.tile b{display:block;font-size:17px}.search{width:100%;margin-bottom:16px}article,details{margin:12px 0}summary{cursor:pointer;font-weight:bold}a,.link{color:#08673c}.link{background:#e5f3e9;padding:9px 12px;border-radius:8px;margin-top:8px}nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:center;border-top:1px solid #ddd;padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:2}nav button{flex:1;max-width:180px;background:white;color:#456052;font-size:12px;padding:8px 2px}nav button.active{color:#087044;font-weight:bold;background:#e7f4eb;border-radius:10px}label{display:block;padding:10px;background:#f2f6f3;border-radius:8px;margin:6px 0}footer{text-align:center;color:#557064;font-size:13px;margin-top:24px}.primary{background:#087044;color:white;border-radius:10px;padding:12px 20px}.good{color:#087044}.bad{color:#b51d25}.grid{grid-template-columns:1fr}.tile{min-height:95px;border-top:1px solid #dce7df;border-left:5px solid var(--c);display:flex;align-items:center;gap:15px}.tile strong{font-size:24px}.tile span{flex:1}.tile small{display:block;color:#53616b;margin-top:5px}.answer{display:block;width:100%;text-align:left;border:1px solid #89969b;background:white;border-radius:10px;padding:14px;margin:9px 0;color:#17372b}.answer.correct{background:#e2f7e9;border-color:#168048;color:#07562d}.answer.wrong{background:#fff0f0;border-color:#b51d25;color:#9b1720}.answer:disabled{opacity:1;cursor:default}.basis{background:#edf3f8;padding:12px;border-radius:10px;margin-top:12px}.notice{background:#fff8dc;padding:12px;border-left:4px solid #d9ad24}details{scroll-margin-top:12px}summary{color:#143653}body{background:#f2f5f9;color:#17334b}.primary{background:#123c5c}.link{color:#123c5c;background:#e8f0f7}article h3{font-size:23px;color:#10334d;line-height:1.4}article p{line-height:1.7}.notice{background:#fff9df;border-radius:8px;padding:16px;margin:14px 0;color:#513709}.military{background:#fff0ee;border-left:4px solid #bd5145;padding:16px;border-radius:8px;margin:14px 0;color:#722b25}.basis{border:1px solid #c9dbe7;padding:16px}.basis b{color:#123c5c}#content>h2{border-bottom:3px solid #123c5c;padding:10px 0}article{padding:20px} .fine{border-top:1px solid #d9c98a;padding:12px 0}.fine h4{margin:0;color:#674509;font-size:18px}.fine strong{color:#422b0b}.fine small{display:block;color:#34536b}.notice a{color:#123c5c;font-weight:bold}.rule{padding:0;overflow:hidden}.rule>summary{padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:18px;list-style:none}.rule>summary:after{content:"＋";flex-shrink:0}.rule[open]>summary:after{content:"−"}.rule[open]>summary{border-bottom:2px solid #d9ad24}.rule>article{margin:0;border:0;box-shadow:none}.solution>summary{background:#eaf1f7;padding:12px;border-radius:8px}.solution{padding:10px}.rule summary::-webkit-details-marker{display:none}header{background:linear-gradient(135deg,#082b4b,#125a82)}header div b{font-size:clamp(16px,3.5vw,23px)} .solution p{white-space:pre-line} /* BỐ TRÍ BANNER VÀ LOGO */
+header {
+    position: relative;
+    padding: 15px 12px 20px;
+}
+
+header .header-logo {
+    position: absolute;
+    top: 12px;
+    left: 15px;
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+header h1 {
+    min-height: 80px;
+    margin: 0 0 5px;
+    padding-left: 95px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+}
+
+/* GIAO DIỆN ĐIỆN THOẠI */
+@media (max-width: 600px) {
+    header {
+        padding: 10px 12px 16px;
+    }
+
+    header .header-logo {
+        top: 10px;
+        left: 12px;
+        width: 58px;
+        height: 58px;
+    }
+
+    header h1 {
+        min-height: 58px;
+        padding-left: 65px;
+        margin: 0 0 8px;
+        font-size: clamp(16px, 4.8vw, 23px);
+        line-height: 1.3;
+    }
+
+    header h2 {
+        font-size: 19px;
+        line-height: 1.4;
+        margin: 8px 0;
+    }
+
+    header i {
+        font-size: 13px;
+    }
+
+    header div {
+        font-size: 14px;
+    }
+}.notice p,.military,.military p,.rule article p,#content details p{white-space:pre-line} 
+/* Điều chỉnh giao diện cho mô hình bảo đảm an toàn */
+header h1{min-height:0;padding:0;margin:4px auto 8px;display:block;font-size:clamp(21px,4.4vw,34px);line-height:1.25;max-width:950px}
+header .unit{font-weight:700;color:#d6e9f5;letter-spacing:.5px;font-size:14px}
+header .subject{display:inline-block;margin:4px 0 0;background:#ffffff20;border:1px solid #ffffff44;border-radius:20px;padding:4px 12px;font-size:13px;letter-spacing:1px}
+header h2{color:#fff;font-size:clamp(23px,4.5vw,34px);margin:8px 0 4px}
+header i{color:#e0effa;font-size:14px}
+nav button{min-width:0;min-height:44px;font-size:12px}
+.tile:hover{background:#f9fcff}.tile:focus-visible,.answer:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #eac44b;outline-offset:2px}
+.emergency{border-left:5px solid #b9252c;background:#fff0ef;color:#7c2026;border-radius:12px;padding:14px 16px;margin:0 0 15px}
+.emergency b{display:block;margin-bottom:5px}.emergency a{color:#8b171d;font-weight:bold}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tag{font-size:12px;color:#123c5c;background:#e8f0f7;padding:4px 8px;border-radius:6px}
+article h3{margin:6px 0 12px}article h4{margin:14px 0 4px}article p{margin:7px 0 10px}.solution{white-space:normal}
+.result{font-size:36px;font-weight:800;color:#123c5c}.quiz-progress{height:8px;background:#dbe6ef;border-radius:8px;overflow:hidden;margin:8px 0 16px}.quiz-progress div{height:100%;background:#087044}
+.feedback{padding:12px;background:#eef4fa;border-radius:10px;margin-top:12px}
+.source-link{display:inline-block;font-weight:bold;color:#123c5c;overflow-wrap:anywhere}
+.empty{text-align:center;padding:24px;color:#53616b}
+@media(max-width:600px){header{padding:16px 12px}main{padding:12px 10px 105px}article{padding:15px}article h3{font-size:20px}nav button{font-size:11px;padding:8px 2px}.tile{padding:13px}.tile strong{font-size:23px}}
+</style>
+</head>
+<body>
+<header>
+<div class="unit">ĐẠI ĐỘI 3 – TIỂU ĐOÀN 4</div>
+<h1>MỖI NGÀY MỘT KỸ NĂNG BẢO ĐẢM AN TOÀN</h1>
+<div class="subject">TÌNH HUỐNG 01</div>
+<h2>PHÒNG, CHỐNG SAY NẮNG, SAY NÓNG</h2>
+<i>Nhận biết nguy cơ – Chủ động phòng ngừa – Xử trí kịp thời</i>
+</header>
+<main>
+<div class="emergency"><b>⚠️ Khi có dấu hiệu nguy hiểm</b> Lú lẫn, co giật, ngất hoặc mất ý thức sau tiếp xúc nóng: gọi ngay quân y , làm mát ngay và theo dõi hô hấp. Không cho uống khi người bệnh không tỉnh táo hoàn toàn.</div>
+<input class="search" id="search" type="search" placeholder="Tìm kiếm kiến thức, tình huống..." aria-label="Tìm kiếm">
+<section id="content"></section>
+<footer>NHẬN BIẾT NGUY CƠ • CHỦ ĐỘNG PHÒNG NGỪA<br>XỬ TRÍ KỊP THỜI – BẢO ĐẢM AN TOÀN</footer>
+</main>
+<nav id="nav" aria-label="Điều hướng"></nav>
+<script>
+const P=[
+ [
+  "Hiểu đúng say nắng, say nóng",
+  "Cơ thể có thể bị quá nóng khi tiếp xúc nắng hoặc làm việc trong môi trường nóng, kể cả trong nhà. Khi nhiệt sinh ra và nhiệt từ môi trường vượt khả năng tản nhiệt, nguy cơ bệnh do nóng tăng.",
+  "Không coi say nóng chỉ xảy ra ở thao trường ngoài trời; nhà học bí, bếp nóng, kho thiếu thông gió cũng có nguy cơ."
+ ],
+ [
+  "Dấu hiệu cảnh báo sớm",
+  "Khát, vã mồ hôi, đau đầu, chóng mặt, buồn nôn, mệt bất thường, chuột rút hoặc bước đi không vững có thể liên quan đến bệnh do nóng.",
+  "Dừng hoạt động ngay, báo cán bộ và quân y; không cố hoàn thành bài tập."
+ ],
+ [
+  "Dấu hiệu cấp cứu",
+  "Lú lẫn, nói khó, hành vi khác thường, co giật, ngất hoặc mất ý thức sau tiếp xúc nóng là dấu hiệu nghiêm trọng. Có thể vẫn đổ mồ hôi; không loại trừ đột quỵ do nóng chỉ vì da ướt.",
+  "Gọi quân y; làm mát ngay, không chờ đo đủ nhiệt độ."
+ ],
+ [
+  "Dừng hoạt động và đưa tới chỗ mát",
+  "Ngừng gắng sức, di chuyển an toàn đến bóng râm hoặc nơi thoáng mát; tháo bớt đồ mang và nới lỏng trang phục nếu phù hợp.",
+  "Phân công một người ở lại theo dõi, một người liên hệ hỗ trợ."
+ ],
+ [
+  "Làm mát khẩn cấp",
+  "Khi nghi đột quỵ do nóng, gọi cấp cứu đồng thời làm mát tích cực: làm ướt da hoặc quần áo bằng nước mát/lạnh, quạt gió, đặt túi lạnh bọc khăn ở cổ, nách và bẹn. Nếu có điều kiện và người được huấn luyện, thực hiện làm mát nhanh theo hướng dẫn quân y.",
+  "Không chờ xe đến mới làm mát; không để nạn nhân một mình."
+ ],
+ [
+  "Khi nào có thể cho uống nước",
+  "Nếu chỉ có triệu chứng nhẹ, tỉnh táo hoàn toàn, nuốt bình thường và không nôn, có thể cho uống từng ngụm nước mát. Nếu hoạt động kéo dài, bổ sung điện giải phù hợp theo hướng dẫn.",
+  "Không ép uống, không cho ăn uống khi lú lẫn, lơ mơ, co giật, bất tỉnh hoặc không nuốt an toàn."
+ ],
+ [
+  "Theo dõi hô hấp và ý thức",
+  "Nếu bất tỉnh nhưng còn thở bình thường, bảo vệ đường thở, đặt tư thế nằm nghiêng an toàn nếu không nghi chấn thương và tiếp tục theo dõi. Nếu không thở bình thường, thực hiện hồi sinh tim phổi và sử dụng AED nếu có theo hướng dẫn cấp cứu.",
+  "Gọi cấp cứu, làm theo hướng dẫn của nhân viên y tế; không nhét đồ vật vào miệng."
+ ],
+ [
+  "Nước uống và nghỉ ngơi",
+  "Uống nước thường xuyên trong môi trường nóng, không đợi đến lúc rất khát. Bố trí đủ nước uống sạch, nghỉ ở nơi mát, điều chỉnh cường độ theo điều kiện thực tế.",
+  "Không dùng nước tăng lực, rượu bia hoặc viên muối tự ý thay cho nước uống và nghỉ ngơi."
+ ],
+ [
+  "Thích nghi dần với nắng nóng",
+  "Người mới đến đơn vị, mới trở lại sau nghỉ phép hoặc ốm có thể chưa thích nghi với nóng. Tăng dần mức gắng sức phù hợp thể trạng và theo dõi sát.",
+  "Không áp dụng cường độ giống nhau cho mọi người ngay từ buổi đầu."
+ ],
+ [
+  "Tổ chức thời gian học tập, huấn luyện",
+  "Khi có thể, bố trí nội dung gắng sức vào thời điểm mát hơn, tăng nghỉ, giảm tiếp xúc nhiệt, đánh giá cả độ ẩm và trang phục.",
+  "Không chỉ căn cứ vào nhiệt độ dự báo; chú ý nắng trực tiếp, phòng bí và mức độ gắng sức."
+ ],
+ [
+  "Bảo hộ và trang phục",
+  "Trang phục phù hợp nhiệm vụ giúp hạn chế tiếp xúc nắng. Đồ bảo hộ hoặc trang phục nặng có thể giữ nhiệt, làm tăng nguy cơ.",
+  "Không tự ý tháo bảo hộ khi đang ở khu vực nguy hiểm; dừng công việc và ra khu vực an toàn để làm mát."
+ ],
+ [
+  "Theo dõi đồng đội",
+  "Quan sát cách nói chuyện, nét mặt, bước đi, khả năng thực hiện động tác và mức mệt của người cùng tổ. Hỏi trực tiếp nếu thấy bất thường.",
+  "Báo sớm, không giấu triệu chứng vì sợ ảnh hưởng thành tích."
+ ],
+ [
+  "Điều kiện sức khỏe cá nhân",
+  "Sốt, tiêu chảy, thiếu ngủ, mất nước hoặc bệnh nền có thể làm tăng nguy cơ không chịu được nóng. Cần báo quân y trước khi gắng sức.",
+  "Không tự dùng thuốc để che triệu chứng hoặc cố tập khi chưa được đánh giá."
+ ],
+ [
+  "Sai lầm cần tránh",
+  "Chờ ngất mới dừng, ép uống nhiều nước một lần, cho uống khi lơ mơ, dùng thuốc hạ sốt để xử lý đột quỵ do nóng hoặc chỉ quạt mà bỏ qua cấp cứu là những sai lầm nguy hiểm.",
+  "Ưu tiên dừng, gọi hỗ trợ, làm mát và theo dõi; dùng thuốc chỉ theo chỉ định y tế."
+ ],
+ [
+  "Sau khi được sơ cứu",
+  "Triệu chứng thuyên giảm không bảo đảm đã an toàn. Người có triệu chứng bệnh do nóng cần được quân y đánh giá; nghi ngờ đột quỵ do nóng phải được cấp cứu y tế.",
+  "Không tự ý quay lại luyện tập ngay; ghi nhận diễn biến, thời điểm và biện pháp đã thực hiện để bàn giao quân y."
+ ]
+];
+const R=[
+ [
+  "Chiến sĩ mới chóng mặt giữa buổi thể lực",
+  "Buổi sáng đầu tuần, Đại đội tổ chức rèn luyện thể lực. Minh là chiến sĩ mới về đơn vị chưa lâu, những ngày trước chủ yếu học tập trong phòng. Trời tuy mới sáng nhưng độ ẩm cao, sân đã hầm hập nóng. Sau một thời gian vận động, Minh bước chậm hẳn, đưa tay lên trán, mặt tái và nói nhìn mọi vật như tối lại. Anh vẫn xin tiếp tục vì sợ cả tổ không đạt yêu cầu. Một đồng đội đề nghị dìu Minh chạy chậm hơn đến hết lượt, người khác muốn báo cán bộ ngay. Nếu không ai chủ động can thiệp, Minh có thể ngã hoặc tiếp tục bị quá tải nhiệt.",
+  "Bạn là chiến sĩ chạy bên cạnh Minh. Cần làm gì ngay, báo cáo nội dung nào và vì sao không nên để Minh cố hoàn thành bài tập?",
+  "Triệu chứng xuất hiện khi vận động trong nóng, ở người chưa thích nghi, gợi ý bệnh do nhiệt nhưng không thể chẩn đoán chỉ qua quan sát. Chóng mặt và bước chậm là tín hiệu để dừng sớm; thi đua không phải lý do trì hoãn. Cần phân biệt người còn tỉnh táo hoàn toàn với người xuất hiện lú lẫn, mất ý thức.",
+  "Dừng vận động, gọi người phụ trách và quân y; hỗ trợ Minh đến nơi mát một cách an toàn, không ép đi nếu đang choáng. Hỏi và theo dõi khả năng trả lời, nhịp thở, triệu chứng. Nếu tỉnh hoàn toàn, nuốt tốt và không nôn, có thể cho uống nước từng ngụm. Nếu lú lẫn, ngất, co giật hoặc khó thở, gọi cấp cứu và làm mát ngay. Không cho quay lại luyện tập khi chưa được quân y đánh giá.",
+  "Báo sớm là trách nhiệm với đồng đội; không đánh đổi sức khỏe lấy thành tích."
+ ],
+ [
+  "Lú lẫn sau buổi tập ngoài trời",
+  "Gần cuối buổi luyện tập ngoài sân, Hưng vốn thực hiện động tác khá tốt bỗng không theo được lời hướng dẫn. Khi tập trung nhận xét, anh bước lệch sang bên, gọi nhầm tên đồng đội và đáp một câu không liên quan tới câu hỏi của tiểu đội trưởng. Quân phục ướt đẫm, người nóng rõ, miệng nói không tròn tiếng. Một người cho rằng Hưng còn đổ mồ hôi nên chỉ mệt thông thường, đề nghị cho ngồi nghỉ một lát rồi tính tiếp. Một chiến sĩ khác nhận ra trạng thái tinh thần của Hưng đã thay đổi hẳn so với trước buổi tập.",
+  "Cán bộ và đồng đội cần ưu tiên những việc gì? Có thể đợi da khô hoặc đo nhiệt độ mới xử trí không?",
+  "Thay đổi ý thức, nói khó và mất phối hợp sau gắng sức trong nóng là dấu hiệu cấp cứu, nghi đột quỵ do nóng. Người bị đột quỵ do nóng do gắng sức vẫn có thể vã mồ hôi. Không cần đợi đủ dấu hiệu hoặc một con số nhiệt độ mới hành động.",
+  "Dừng hoạt động, phân công người gọi quân y , người hỗ trợ đưa Hưng đến nơi mát và bắt đầu làm mát tích cực bằng nước mát hoặc lạnh, kết hợp quạt; nới bớt trang phục tại khu vực an toàn. Không cho uống khi nói lẫn hoặc nuốt không an toàn. Theo dõi hô hấp liên tục, làm theo hướng dẫn cấp cứu và bàn giao thời điểm khởi phát, diễn biến cùng biện pháp đã làm.",
+  "Lú lẫn trong môi trường nóng là dấu hiệu nguy hiểm, kể cả khi còn mồ hôi."
+ ],
+ [
+  "Chuột rút trong lúc tập đội ngũ",
+  "Đại đội đang luyện tập đội ngũ trên sân vào ngày oi bức. Đức hoàn thành nhiều lượt động tác và thường xuyên đứng lâu. Đến lúc chuẩn bị chuyển nội dung, bắp chân Đức co cứng, đau nhói và anh phải vịn đồng đội. Đức vẫn nói chuyện rõ ràng, không nôn, nhưng thú nhận từ sáng uống rất ít nước. Một bạn muốn kéo mạnh chân cho hết co cứng, rồi để Đức tập tiếp ở hàng cuối. Cán bộ tổ thấy Đức bắt đầu lo lắng vì sợ bị cho là thiếu cố gắng.",
+  "Hãy phân tích dấu hiệu của Đức và đề xuất cách tổ chức hỗ trợ tại chỗ, theo dõi sau nghỉ.",
+  "Chuột rút có thể liên quan gắng sức, nóng và mất nước hoặc điện giải; triệu chứng không tự xác định nguyên nhân. Việc tiếp tục tập hoặc kéo ép mạnh có thể làm đau và tăng nguy cơ chấn thương.",
+  "Báo cán bộ, cho Đức dừng tập và nghỉ tại nơi mát, hỗ trợ tư thế thoải mái. Báo quân y; nếu đủ tỉnh táo, nuốt an toàn, có thể uống từng ngụm nước hoặc đồ uống điện giải phù hợp. Không ép kéo cơ, không dùng thuốc tùy tiện. Nếu xuất hiện dấu hiệu thần kinh, ngất, nôn nhiều hoặc triệu chứng không cải thiện, cần đánh giá y tế khẩn trương.",
+  "Không coi chuột rút là chuyện nhỏ bắt buộc phải cố chịu."
+ ],
+ [
+  "Buổi học chính trị trong phòng bí",
+  "Trong buổi học chính trị, lớp học đông, cửa sổ phía sân đóng vì bên ngoài có tiếng ồn; quạt hoạt động nhưng không đủ thông thoáng. Sau một thời gian, chiến sĩ Quang ở dãy cuối liên tục lau mồ hôi, xoa trán rồi đặt bút xuống vì buồn nôn. Quang kể lúc nghỉ giải lao trước đó cũng thấy đau đầu nhưng ngại báo. Người ngồi cạnh nghĩ do bài học dài, định để Quang tự ra ngoài khi hết giờ. Giảng viên phát hiện Quang không còn tập trung như bình thường.",
+  "Nếu là cán bộ quản lý lớp, cần xử trí người có triệu chứng và điều chỉnh điều kiện học thế nào?",
+  "Say nóng có thể xảy ra trong nhà nóng ẩm, thiếu lưu thông không khí, không chỉ ở nơi nắng trực tiếp. Cần đánh giá sức khỏe người có triệu chứng và nhận diện nguy cơ đối với toàn lớp.",
+  "Dừng việc học của Quang, bố trí người đi cùng đến nơi thoáng mát, báo quân y. Quan sát ý thức, thở và triệu chứng. Nếu nghi dấu hiệu nguy hiểm, gọi quân y và làm mát ngay. Cải thiện thông gió, cho cả lớp nghỉ ở nơi mát, bổ sung nước và điều chỉnh thời gian nếu điều kiện chưa phù hợp.",
+  "Phòng học cũng cần bảo đảm điều kiện nhiệt, không chờ đến hết tiết mới xử lý."
+ ],
+ [
+  "Tăng gia sản xuất giữa trưa",
+  "Tổ tăng gia được phân công thu dọn rau, tưới nước và gom vật dụng trước giờ ăn. Nắng lên nhanh, Nam muốn hoàn thành hết phần việc nên để bình nước ở đầu luống, ít uống. Khi vừa đứng dậy sau lúc cúi nhổ cỏ, Nam thấy hoa mắt, chân bủn rủn, phải ngồi xuống. Tổ trưởng còn một khoảng luống chưa xong; có người đề nghị cho Nam nghỉ dưới bóng cây vài phút rồi quay lại làm việc nhẹ. Nam cũng nói rằng chỉ cần cố thêm một chút là hoàn thành.",
+  "Tổ trưởng cần quyết định thế nào để bảo đảm an toàn cho Nam và cả tổ?",
+  "Cúi đứng liên tục, nóng và thiếu nước có thể gây choáng. Việc chuyển sang việc nhẹ vẫn tiếp tục phơi nóng, trong khi nguyên nhân cần được đánh giá. Tiến độ có thể sắp xếp lại, không nên lấy thời gian hoàn thành làm căn cứ duy nhất.",
+  "Cho Nam dừng hoàn toàn, nghỉ tại nơi mát, báo cán bộ và quân y. Không ép đứng hoặc đi bộ khi còn choáng; theo dõi ý thức và hô hấp. Nếu tỉnh, nuốt được, không nôn, cho uống nước từng ngụm. Phân công lại phần việc và kiểm tra nguồn nước, chỗ nghỉ cho cả tổ; chỉ tiếp tục khi điều kiện an toàn đã được bảo đảm.",
+  "Điều chỉnh việc, không buộc người có dấu hiệu bệnh do nóng tiếp tục lao động."
+ ],
+ [
+  "Bếp ăn tập thể nóng ẩm",
+  "Trước giờ ăn trưa, nhà bếp hoạt động liên tục, hơi nước từ các nồi lớn và nhiệt từ khu chế biến làm không khí rất oi. Một nhân viên nuôi quân vừa bê khay vừa than đau đầu, tay run nhẹ, mồ hôi nhiều. Khi đặt khay xuống, anh suýt làm đổ nước nóng. Đồng đội thấy công việc còn dở nên định đổi anh sang đứng bên bàn chia thức ăn ngay cạnh bếp. Tổ trưởng nhận ra nguy cơ không chỉ liên quan sức khỏe mà còn có thể gây bỏng cho người khác.",
+  "Cần xử trí người bệnh, công việc đang dang dở và môi trường bếp ra sao?",
+  "Nhiệt từ thiết bị và độ ẩm cao có thể gây bệnh do nóng trong nhà. Chóng mặt, tay run và giảm khả năng tập trung còn làm tăng nguy cơ bỏng, ngã hoặc đổ dụng cụ.",
+  "Dừng thao tác cạnh nguồn nhiệt; bàn giao dụng cụ nóng an toàn cho người khác, đưa người có triệu chứng ra nơi mát và báo quân y. Theo dõi ý thức, nhịp thở. Tăng thông gió, bố trí nghỉ và thay phiên phù hợp; nếu khu vực vẫn nóng quá mức, báo người phụ trách điều chỉnh công việc.",
+  "Bảo đảm an toàn đồng thời cho con người và công việc đang thực hiện."
+ ],
+ [
+  "Lao động vệ sinh sân đơn vị",
+  "Sau giờ vệ sinh, tổ của Hải vừa quét sân vừa thu gom rác dưới nắng. Khi nghe hiệu lệnh tập trung, Hải ngồi bệt xuống, nói thấy tối sầm mắt và buồn nôn. Hai bạn muốn mỗi người nắm một tay kéo Hải đứng lên rồi vừa dìu vừa đi về phòng. Hải vẫn trả lời được nhưng bước thử một bước lại lảo đảo. Cán bộ trực đi tới, nhận thấy việc di chuyển gấp có thể khiến Hải ngã.",
+  "Bạn sẽ hỗ trợ di chuyển và theo dõi Hải như thế nào, tránh sai sót gì?",
+  "Choáng hoặc sắp ngất trong nóng có thể liên quan tuần hoàn, mất nước hoặc vấn đề khác. Đứng dậy đột ngột và ép đi có thể làm nguy cơ ngã tăng; cần theo dõi thay đổi ý thức.",
+  "Báo cán bộ và quân y, để Hải nghỉ ở tư thế an toàn, hỗ trợ tới nơi mát nếu di chuyển an toàn; không kéo ép đứng. Quan sát khả năng đáp lời và thở. Nếu mất ý thức hoặc có dấu hiệu nghiêm trọng, gọi cấp cứu, làm mát và thực hiện theo hướng dẫn. Không để Hải tự về một mình.",
+  "Trợ giúp đúng cách không làm phát sinh chấn thương thứ phát."
+ ],
+ [
+  "Không mang đủ nước",
+  "Trước giờ sinh hoạt thể thao chiều, cả tổ chuẩn bị ra sân bóng. Một số bình nước cá nhân đã cạn; bình nước chung ở xa chỗ tập và nơi nghỉ gần sân không có mái che. Có ý kiến tranh thủ chơi trước vì chỉ còn ít thời gian, khi kết thúc sẽ uống bù. Hai chiến sĩ mới chưa biết điểm lấy nước. Cán bộ phụ trách phải quyết định trước khi bắt đầu.",
+  "Hãy nêu những việc cần chuẩn bị trước khi tổ chức hoạt động, thay vì chờ có người bị mệt.",
+  "Thiếu nước dễ tiếp cận và nơi nghỉ mát làm giảm khả năng phòng bệnh do nhiệt. Uống bù sau không thay thế việc uống nước thường xuyên trong quá trình vận động.",
+  "Báo cán bộ phụ trách để chuẩn bị nước sạch, chỉ rõ vị trí cấp nước và khu nghỉ mát; điều chỉnh thời lượng, cường độ phù hợp thời tiết và thể trạng. Nhắc mọi người báo sớm khi đau đầu, chóng mặt hoặc mệt khác thường; nếu điều kiện chưa bảo đảm, chưa bắt đầu hoặc chuyển nội dung phù hợp.",
+  "An toàn phải được chuẩn bị trước giờ hoạt động."
+ ],
+ [
+  "Tập luyện sau khi nghỉ ốm",
+  "Chiến sĩ Phong vừa nghỉ ốm do sốt và mệt, trở lại sinh hoạt bình thường được một thời gian ngắn. Trong buổi thể lực ngày nóng, Phong muốn theo đầy đủ nội dung vì lo bị tụt so với đồng đội. Sau vài lượt vận động, anh thở nhanh, đau đầu, cảm thấy yếu, phải chống tay vào đầu gối. Một bạn đề nghị Phong uống nước rồi tự quyết định có tập tiếp hay không.",
+  "Cán bộ quản lý và đồng đội nên xử trí thế nào đối với người vừa ốm?",
+  "Người chưa hồi phục sau bệnh có thể dễ mất nước, kém thích nghi với gắng sức và nóng. Các triệu chứng cũng có thể do bệnh khác nên cần quân y đánh giá, không chỉ quy về say nóng.",
+  "Dừng hoạt động, đưa Phong tới nơi mát, báo quân y và cung cấp thông tin vừa nghỉ ốm. Theo dõi ý thức, hô hấp; gọi cấp cứu nếu có dấu hiệu nguy hiểm. Việc trở lại vận động và tăng mức gắng sức cần căn cứ đánh giá sức khỏe, không theo áp lực thành tích.",
+  "Đánh giá thể trạng trước khi giao hoạt động gắng sức."
+ ],
+ [
+  "Ngất ở sân chào cờ",
+  "Trong buổi sinh hoạt tập trung tại sân, một chiến sĩ đứng lâu dưới thời tiết nóng bất ngờ ngã xuống. Khi đồng đội gọi tên và chạm nhẹ vai, anh không đáp lại. Một người chạy đi lấy nước, một người khác đề nghị dựng nạn nhân ngồi dậy. Mọi người bắt đầu vây quanh, che mất luồng gió. Cán bộ trực cần phân công nhanh các phần việc, đồng thời chưa biết nạn nhân có chấn thương do ngã hay không.",
+  "Nếu bạn có mặt đầu tiên, hãy nêu thứ tự ưu tiên xử trí và những việc tuyệt đối không nên làm.",
+  "Mất ý thức là dấu hiệu cấp cứu, có thể liên quan bệnh do nhiệt hoặc nguyên nhân khác. Cần kiểm tra thở, không cho uống, chú ý chấn thương sau ngã và tránh trì hoãn cấp cứu.",
+  "Gọi quân y, nhờ người lấy AED nếu có; kiểm tra thở bình thường, làm theo hướng dẫn cấp cứu. Nếu không thở bình thường, tiến hành hồi sinh tim phổi theo hướng dẫn; nếu còn thở, bảo vệ đường thở, hạn chế di chuyển không cần thiết nếu nghi chấn thương. Làm mát đồng thời khi an toàn, giải tán đám đông, không cho uống hoặc dựng ngồi ép buộc.",
+  "Ưu tiên cấp cứu và bảo vệ đường thở; mỗi người nhận một nhiệm vụ rõ ràng."
+ ],
+ [
+  "Quần áo ướt mồ hôi nhưng người rất nóng",
+  "Trận bóng chuyền giao lưu giữa các tổ diễn ra trong buổi chiều nóng. Tùng chơi liên tục, ít ra nghỉ. Sau một pha bóng, anh đứng ngẩn người, nói lắp, hỏi lại một việc vừa được giải thích và không nhận ra mình đang đứng sai vị trí. Người nóng, áo ướt sũng mồ hôi. Một đồng đội từng nghe nói say nắng thì da phải khô nên cho rằng Tùng chỉ bị mệt nhẹ; bạn khác thấy anh không còn tỉnh táo như bình thường.",
+  "Dấu hiệu quan trọng nhất cần chú ý là gì? Phân tích sai lầm trong nhận định của đồng đội.",
+  "Rối loạn ý thức sau phơi nóng là dấu hiệu nghi đột quỵ do nóng cần cấp cứu. Đổ nhiều mồ hôi vẫn có thể xảy ra, nhất là khi gắng sức. Không dùng tình trạng da để tự loại trừ nguy cơ.",
+  "Dừng trận đấu, gọi quân y, chuyển Tùng tới nơi mát, làm mát tích cực bằng nước mát hoặc lạnh và quạt; theo dõi thở. Không để Tùng tự đi hoặc cho uống khi lú lẫn. Bàn giao rõ thời gian và biểu hiện bất thường cho người có chuyên môn.",
+  "Không chờ da khô mới nghĩ đến đột quỵ do nóng."
+ ],
+ [
+  "Đồng đội xin giấu triệu chứng",
+  "Trong giờ luyện tập, An nói nhỏ với người cùng tổ rằng mình bị buồn nôn và hoa mắt nhưng xin đừng báo cán bộ vì tổ đang được đánh giá thi đua. An vẫn cố thực hiện động tác, lúc đổi hướng còn suýt vấp. Bạn của An băn khoăn: báo ngay thì An có thể giận; không báo thì chưa biết sức khỏe sẽ ra sao. Một vài người xung quanh cũng khuyên An cố thêm vì phần cuối buổi không còn nhiều.",
+  "Nếu là người được An tâm sự, hãy chọn cách ứng xử vừa bảo vệ sức khỏe, vừa giữ tình đồng đội.",
+  "Giấu triệu chứng và tiếp tục gắng sức là tình huống dễ gặp khi người bệnh chịu áp lực tập thể. Báo sớm không đồng nghĩa quy kết người báo bệnh thiếu trách nhiệm hay làm ảnh hưởng thành tích.",
+  "Khuyên An dừng, giúp bạn đến nơi mát và báo cán bộ, quân y một cách tôn trọng, nêu triệu chứng cụ thể. Không tranh cãi, trêu chọc hay hứa giữ kín một nguy cơ sức khỏe. Theo dõi diễn biến; nếu dấu hiệu nặng, gọi cấp cứu và làm mát ngay.",
+  "Giúp đồng đội báo bệnh sớm là hành động có trách nhiệm."
+ ],
+ [
+  "Không có nhiệt kế tại chỗ",
+  "Đang lao động ngoài trời, chiến sĩ Vũ bất ngờ đáp lời không chính xác, cứ lặp lại một câu và chưa thể tự đi vững. Tổ có nước sạch, bóng râm nhưng không mang nhiệt kế. Có ý kiến cho rằng cần chờ quân y đến đo xem thân nhiệt có vượt ngưỡng nguy hiểm hay không rồi mới đưa vào diện cấp cứu. Trong lúc tranh luận, Vũ vẫn ở chỗ nóng và biểu hiện không cải thiện.",
+  "Thiếu nhiệt kế có phải lý do trì hoãn xử trí không? Hãy phân công người gọi hỗ trợ và người trực tiếp giúp đỡ.",
+  "Biểu hiện thần kinh bất thường khi tiếp xúc nóng đã đủ để nghi một cấp cứu. Đo nhiệt độ hỗ trợ đánh giá nhưng không bắt buộc trước khi gọi trợ giúp và làm mát. Chờ đợi có thể làm tình trạng nặng hơn.",
+  "Gọi ngay quân y, đưa Vũ tới nơi mát một cách an toàn, bắt đầu làm mát tích cực bằng nước và quạt. Không cho uống khi lú lẫn. Theo dõi thở và đáp ứng, báo thời điểm xuất hiện dấu hiệu. Quân y sẽ đánh giá nguyên nhân và mức độ.",
+  "Hành động trước dấu hiệu nguy hiểm; không phụ thuộc vào một dụng cụ đo."
+ ],
+ [
+  "Làm mát trong khi chờ quân y",
+  "Một chiến sĩ có dấu hiệu thần kinh bất thường sau hoạt động gắng sức. Cán bộ đã gọi quân y nhưng phương tiện đưa đi cơ sở y tế chưa có mặt. Gần đó có khu vực râm, nước sạch và quạt. Một số đồng đội đề nghị để nạn nhân nằm yên, tránh làm gì khi quân y chưa đến vì sợ xử trí sai. Người khác muốn bắt đầu làm mát ngay nhưng cần biết cách phối hợp.",
+  "Trong thời gian chờ trợ giúp, cần thực hiện việc gì song song và theo dõi những gì?",
+  "Đột quỵ do nóng là cấp cứu cần làm mát nhanh. Gọi hỗ trợ và làm mát không phải hai bước buộc phải chờ nhau; đồng thời phải duy trì an toàn hô hấp.",
+  "Đưa người bệnh tới nơi mát, nới bớt trang phục tại chỗ an toàn, làm ướt da hoặc quần áo bằng nước mát/lạnh và quạt gió; có thể dùng túi lạnh bọc khăn ở cổ, nách, bẹn. Theo dõi hô hấp, không cho uống khi không tỉnh hoàn toàn. Duy trì liên hệ cấp cứu và thực hiện hướng dẫn của quân y, bàn giao kịp thời.",
+  "Không chờ phương tiện đến mới làm mát."
+ ],
+ [
+  "Ép uống khi nạn nhân lơ mơ",
+  "Sau buổi hoạt động ngoài trời, chiến sĩ Lâm ngã xuống và có cử động co giật ngắn. Khi mở mắt, Lâm lơ mơ, không trả lời rõ. Một đồng đội mở chai nước điện giải và muốn đổ một ít vào miệng vì tin rằng mất nước là nguyên nhân chính. Cán bộ phát hiện Lâm chưa nuốt bình thường, những người khác đang cố giữ tay chân anh lại.",
+  "Vì sao việc ép uống nguy hiểm? Nên xử trí như thế nào trong lúc chờ quân y?",
+  "Người co giật, lơ mơ có thể không bảo vệ được đường thở, ép uống làm tăng nguy cơ sặc. Co giật sau phơi nóng là dấu hiệu cấp cứu; chưa thể xác định nguyên nhân chỉ qua hiện trường.",
+  "Không cho uống, không ghì giữ hoặc nhét đồ vật vào miệng; dọn vật cứng xung quanh, gọi quân y, làm mát nếu an toàn. Kiểm tra thở sau cơn, bảo vệ đường thở và theo hướng dẫn cấp cứu; nếu không thở bình thường, hồi sinh tim phổi theo hướng dẫn. Không để nạn nhân một mình.",
+  "Bù nước chỉ thực hiện khi tỉnh hoàn toàn và nuốt an toàn."
+ ],
+ [
+  "Uống thuốc hạ sốt để hạ nhiệt",
+  "Một chiến sĩ được đưa vào bóng râm sau khi nóng bừng và bắt đầu nói lẫn. Đồng đội lấy vỉ thuốc hạ sốt trong túi cá nhân, nói trước đây khi sốt cao uống thuốc sẽ hạ nhiệt. Một người định cho chiến sĩ nuốt thuốc rồi đợi nhiệt độ giảm; người khác ngại gọi cấp cứu vì chưa chắc bị bệnh nặng.",
+  "Phân tích sự khác nhau giữa xử trí sốt thông thường và nghi đột quỵ do nóng.",
+  "Nhiệt độ tăng do quá tải nhiệt không phải tình trạng sốt thông thường; thuốc hạ sốt không giải quyết được cơ chế quá nóng của cơ thể. Người rối loạn ý thức còn có nguy cơ sặc nếu uống thuốc.",
+  "Không tự cho uống thuốc. Gọi ngay quân y, đưa đến nơi mát, làm mát tích cực và theo dõi thở. Báo rõ những thuốc đã dùng nếu có; việc dùng thuốc do người có chuyên môn quyết định.",
+  "Không thay thế làm mát và cấp cứu bằng thuốc hạ sốt."
+ ],
+ [
+  "Thấy đỡ sau khi nghỉ",
+  "Trong buổi rèn luyện buổi chiều, chiến sĩ Dũng được cho nghỉ vì chóng mặt và buồn nôn. Sau một thời gian nằm nghỉ ở nơi thoáng, anh cảm thấy đỡ hơn và xin trở lại tập vì còn một nội dung chưa thực hiện. Một đồng đội thấy Dũng cười nói bình thường liền định dẫn Dũng ra sân. Quân y chưa đánh giá trực tiếp tình trạng của anh.",
+  "Cán bộ nên căn cứ vào điều gì để quyết định cho Dũng trở lại hoạt động?",
+  "Sự cải thiện chủ quan không chứng minh cơ thể đã hồi phục đủ để tiếp tục gắng sức. Triệu chứng có thể tái phát và cần xem xét mức độ, nguyên nhân, tình trạng mất nước và sức khỏe.",
+  "Tiếp tục cho nghỉ mát, theo dõi và thông báo quân y để đánh giá. Không tự cho trở lại luyện tập ngay; điều chỉnh phần việc theo đánh giá chuyên môn. Nếu dấu hiệu thần kinh, ngất hoặc khó thở xuất hiện, gọi cấp cứu ngay và làm mát.",
+  "Hồi phục cần đánh giá chuyên môn, không chỉ dựa vào cảm giác."
+ ],
+ [
+  "Đá bóng cuối giờ chiều",
+  "Cuối giờ chiều, sân bóng đã bớt nắng nhưng không khí ẩm nặng, gần như không có gió. Một nhóm chiến sĩ chơi bóng liên tục vì cho rằng thời điểm này không còn nguy cơ say nắng. Sau nhiều lượt chạy, chiến sĩ Hòa đau đầu, yếu, buồn nôn và muốn ngồi xuống. Bạn cùng đội bảo uống một ngụm nước rồi vào thay vị trí ít chạy hơn.",
+  "Vì sao thời tiết không còn nắng gắt vẫn có thể gây bệnh do nóng?",
+  "Mức gắng sức, độ ẩm và lưu thông không khí ảnh hưởng khả năng tản nhiệt. Cuối chiều không mặc nhiên an toàn, nếu cơ thể tích nhiệt trong lúc vận động liên tục.",
+  "Dừng chơi, bố trí người đi cùng Hòa đến nơi mát, báo cán bộ và quân y, theo dõi triệu chứng. Cho uống từng ngụm nếu đủ tỉnh và nuốt an toàn. Điều chỉnh thời lượng, nghỉ mát và cấp nước cho nhóm; không cho Hòa trở lại sân trước khi được đánh giá.",
+  "Đánh giá điều kiện thực tế thay vì chỉ nhìn giờ hoặc ánh nắng."
+ ],
+ [
+  "Sân bê tông hấp nhiệt",
+  "Tổ tập động tác ở sân bê tông. Dự báo nhiệt độ không ở mức quá cao nhưng mặt sân phản nhiệt mạnh, khu tập ít bóng che. Một số chiến sĩ mệt hơn thường ngày, mồ hôi nhiều, mất tập trung; một người bắt đầu kêu chóng mặt. Có ý kiến cho rằng chưa đến ngưỡng nhiệt độ cao nên kế hoạch đã duyệt không cần thay đổi.",
+  "Cán bộ phụ trách nên đánh giá những yếu tố nào trước khi tiếp tục tổ chức?",
+  "Nhiệt độ không khí không phản ánh đầy đủ nhiệt bức xạ, độ ẩm, gió, mức gắng sức hay trang phục. Các biểu hiện bất thường là thông tin thiết thực về nguy cơ đang xảy ra.",
+  "Cho người có triệu chứng dừng, nghỉ mát và báo quân y. Rà soát toàn bộ điều kiện sân, bố trí bóng râm, nước, thời gian nghỉ; điều chỉnh nội dung hoặc chuyển nơi phù hợp khi cần. Theo dõi những người khác, không chỉ căn cứ dự báo chung.",
+  "Kế hoạch cần thích ứng với điều kiện thực tế và sức khỏe bộ đội."
+ ],
+ [
+  "Thiếu thông gió trong kho",
+  "Một nhóm chiến sĩ được giao kiểm kê, sắp xếp vật dụng sinh hoạt trong kho. Cửa kho chỉ mở một phần, không khí bí và nóng hơn bên ngoài. Sau một lúc, chiến sĩ Khánh vã mồ hôi, buồn nôn, thấy người mệt lả. Tổ định đưa Khánh ra ngoài rồi lập tức cử một chiến sĩ khác vào thay vì sợ công việc chậm. Người phụ trách nhận ra những người còn lại cũng đang khát và mệt.",
+  "Ngoài sơ cứu Khánh, cần thực hiện biện pháp nào để ngăn sự cố tái diễn?",
+  "Môi trường nóng bí có thể ảnh hưởng nhiều người, nên thay người mà chưa giảm nguy cơ không giải quyết được nguyên nhân. Triệu chứng cần được đánh giá y tế, không nên mặc định chỉ do thiếu nước.",
+  "Dừng công việc, đưa Khánh tới nơi mát, báo quân y và theo dõi. Rà soát thông gió, nguồn nước, nghỉ mát và mức gắng sức của cả nhóm; chỉ bố trí tiếp tục sau khi người phụ trách xác nhận điều kiện phù hợp. Nếu có người lú lẫn hoặc ngất, gọi cấp cứu và làm mát ngay.",
+  "Khắc phục môi trường nguy hiểm, không chỉ thay người."
+ ],
+ [
+  "Trang phục bảo hộ giữ nhiệt",
+  "Nhóm lao động vệ sinh một khu vực cần mang đồ bảo hộ theo quy định. Do trang phục giữ nhiệt, chiến sĩ Tuấn bắt đầu chóng mặt, đau đầu và muốn tháo ngay đồ bảo hộ. Một người khuyên Tuấn bỏ trang bị tại chỗ cho mát; người khác nhắc khu vực làm việc vẫn có nguy cơ cần bảo hộ. Tuấn đã mất tập trung và không nên tự tiếp tục thao tác.",
+  "Hãy xử lý sao cho vừa giảm tác động của nóng, vừa không phát sinh nguy cơ từ khu vực công việc.",
+  "Trang phục bảo hộ có thể cản tản nhiệt. Tuy nhiên tháo đồ bảo hộ khi đang ở vùng nguy hiểm có thể tạo nguy cơ khác. Cần dừng công việc và chuyển đến vị trí an toàn trước khi làm mát.",
+  "Báo người phụ trách, dừng thao tác và hỗ trợ Tuấn ra nơi an toàn, nới lỏng hoặc tháo bớt đồ theo hướng dẫn phù hợp. Báo quân y, làm mát và theo dõi; rà soát việc bố trí nghỉ và thay phiên khi phải sử dụng bảo hộ.",
+  "Không giải quyết một nguy cơ bằng cách tạo ra nguy cơ khác."
+ ],
+ [
+  "Đồng đội không thở bình thường",
+  "Một chiến sĩ đổ gục sau hoạt động gắng sức trong nóng. Đồng đội gọi lớn nhưng không phản ứng; quan sát thấy anh chỉ có các nhịp thở ngáp rời rạc. Một người tưởng nạn nhân vẫn đang thở nên muốn chờ xem có tự tỉnh; người khác đã lấy điện thoại nhưng chưa biết cần báo gì. Xung quanh có người có thể giúp gọi quân y, tìm AED và chuẩn bị làm mát.",
+  "Bạn cần phân công và ưu tiên việc gì ngay trong tình huống này?",
+  "Thở ngáp bất thường không phải thở bình thường và có thể là dấu hiệu ngừng tuần hoàn. Cấp cứu hô hấp, tuần hoàn không được trì hoãn. Cần làm mát đồng thời nếu có đủ người và an toàn.",
+  "Gọi quân y, mô tả người bất tỉnh không thở bình thường; nhờ lấy AED nếu có. Tiến hành hồi sinh tim phổi theo hướng dẫn cấp cứu, sử dụng AED theo chỉ dẫn thiết bị. Người khác hỗ trợ làm mát mà không cản trở cấp cứu; tiếp tục cho đến khi lực lượng y tế tiếp nhận hoặc theo hướng dẫn.",
+  "Nhận biết thở bất thường, gọi cấp cứu và hành động ngay."
+ ],
+ [
+  "Nghỉ giữa giờ dưới nắng",
+  "Giữa buổi, cán bộ cho cả tổ nghỉ giải lao. Tuy nhiên nơi tập trung nghỉ là cạnh bức tường bê tông ngoài nắng, không có bóng che, nước đặt khá xa. Một số chiến sĩ vẫn thấy nóng dù đã ngừng vận động. Một chiến sĩ mới hỏi có thể chuyển vào nhà thoáng để nghỉ không; người khác nói đã có thời gian nghỉ theo kế hoạch nên không cần đổi vị trí.",
+  "Khoảng nghỉ cần bảo đảm những điều kiện gì để thực sự giúp cơ thể tản nhiệt?",
+  "Nghỉ nhưng vẫn chịu bức xạ nhiệt và nắng trực tiếp có thể không đủ để phục hồi. Chỗ nghỉ mát, nước dễ tiếp cận và đánh giá tình trạng người tham gia quan trọng hơn việc chỉ tính thời lượng.",
+  "Báo cán bộ chuyển khu nghỉ tới nơi râm, thoáng hoặc mát hơn; bảo đảm đủ nước sạch. Quan sát người có biểu hiện bất thường, cho dừng hoạt động và báo quân y khi cần; điều chỉnh nội dung dựa vào tình hình thực tế.",
+  "Nghỉ đúng điều kiện, không chỉ nghỉ đúng thời gian."
+ ],
+ [
+  "Người vừa trở về sau nghỉ phép",
+  "Sau thời gian nghỉ phép, chiến sĩ Long trở lại đơn vị và muốn tham gia ngay hoạt động thể lực với cường độ như trước khi nghỉ. Trời oi nóng, nhóm còn nhiều việc phải hoàn thành. Long từng quen tập ở đơn vị nên cho rằng không cần làm quen lại. Sau vài lượt gắng sức, anh đã mệt hơn đồng đội và bắt đầu đau đầu.",
+  "Vì sao kinh nghiệm luyện tập trước đây không bảo đảm thích nghi hoàn toàn sau thời gian gián đoạn?",
+  "Thích nghi với nóng có thể giảm sau thời gian không tiếp xúc. Mức gắng sức cần căn cứ tình trạng sức khỏe, thời gian nghỉ và điều kiện thực tế, không chỉ kinh nghiệm trước đó.",
+  "Cho Long dừng hoạt động khi xuất hiện triệu chứng, báo quân y, nghỉ mát và theo dõi. Khi đã được đánh giá, bố trí tăng dần cường độ, thời gian và nghỉ phù hợp; nhắc các chiến sĩ mới trở lại sau nghỉ hoặc ốm báo sớm dấu hiệu bất thường.",
+  "Không chủ quan với người đã có kinh nghiệm."
+ ],
+ [
+  "Bình nước điện giải pha tùy tiện",
+  "Sau buổi vận động, nhóm chiến sĩ ngồi nghỉ bên bình nước. Một người lấy vài gói điện giải định pha chung vào bình dung tích nhỏ, lập luận pha càng đậm thì càng nhanh bù lượng muối đã mất. Một chiến sĩ đang buồn nôn, người khác có biểu hiện lơ mơ sau phơi nóng. Cả nhóm chưa thống nhất ai có thể uống và uống thế nào.",
+  "Hãy phân tích sai lầm trong pha chế và điều kiện cho uống nước.",
+  "Dung dịch điện giải pha sai hướng dẫn có thể gây hại; không phải ai vừa hoạt động nóng cũng cần uống điện giải. Với người lơ mơ hoặc nôn, cho uống có thể gây sặc hoặc không an toàn.",
+  "Pha đúng hướng dẫn sản phẩm hoặc quân y, không tự tăng nồng độ. Người tỉnh hoàn toàn, nuốt được và không nôn có thể uống từng ngụm phù hợp. Người lơ mơ cần cấp cứu, làm mát và không cho uống. Báo quân y để đánh giá người có triệu chứng.",
+  "Đúng đối tượng, đúng cách, không dùng điện giải để thay cấp cứu."
+ ],
+ [
+  "Nhiều người cùng đau đầu",
+  "Trong buổi lao động chung, đầu tiên chiến sĩ Tâm than đau đầu và được cho nghỉ. Chưa lâu sau, hai chiến sĩ khác ở cùng khu vực lại báo chóng mặt, mệt và khát nhiều. Khu làm việc không có bóng râm gần; nước được bố trí ở một đầu sân. Có ý kiến xử lý từng người, còn số đông chưa có triệu chứng tiếp tục hoàn thành phần việc.",
+  "Ba trường hợp trong một buổi gợi ý điều gì? Cán bộ cần điều chỉnh hoạt động như thế nào?",
+  "Nhiều người có triệu chứng trong cùng điều kiện là cảnh báo nguy cơ chung. Xử lý từng người mà không rà soát môi trường và tổ chức hoạt động có thể dẫn đến nhiều ca tiếp theo.",
+  "Dừng hoặc điều chỉnh hoạt động, đưa người có triệu chứng tới nơi mát và báo quân y; đánh giá tình trạng cả nhóm, chuẩn bị nước và khu nghỉ, xem xét mức gắng sức và thời tiết. Gọi cấp cứu nếu phát hiện người lú lẫn, ngất hoặc co giật. Chỉ tiếp tục khi điều kiện phù hợp.",
+  "Một trường hợp có thể là cảnh báo cho cả tập thể."
+ ],
+ [
+  "Cán bộ bàn giao người bệnh",
+  "Sau khi phát hiện chiến sĩ Sơn lú lẫn trong buổi tập nóng, đồng đội đã gọi hỗ trợ và làm mát. Quân y đến tiếp nhận. Người trực tiếp chứng kiến chỉ nói Sơn 'tự nhiên mệt', còn người giúp làm mát nhớ chính xác lúc xuất hiện dấu hiệu và những việc đã thực hiện. Một số người kể thêm suy đoán không có căn cứ về nguyên nhân. Quân y cần thông tin để tiếp tục đánh giá nhanh.",
+  "Nếu được giao bàn giao, bạn sẽ báo cáo những nội dung nào, phân biệt thông tin quan sát với suy đoán ra sao?",
+  "Thông tin về lúc khởi phát, hoạt động trước đó, ý thức, thở và biện pháp sơ cứu giúp người có chuyên môn đánh giá. Báo cáo suy đoán như sự thật có thể gây hiểu nhầm.",
+  "Báo thời điểm và hoàn cảnh xuất hiện dấu hiệu, triệu chứng quan sát được, thay đổi ý thức, hô hấp, những biện pháp làm mát, nước hoặc thuốc đã dùng nếu có, và đáp ứng. Nêu rõ điều chưa biết. Tiếp tục hỗ trợ theo yêu cầu quân y, bảo vệ thông tin sức khỏe cá nhân.",
+  "Bàn giao trung thực, đủ thông tin, không suy diễn."
+ ],
+ [
+  "Chờ kết thúc giờ học",
+  "Trong giờ học ngoài trời, lớp đang chuẩn bị kết thúc. Một chiến sĩ ở cuối hàng báo chóng mặt, nhìn mờ và mệt khác thường. Cán bộ tổ nghĩ chỉ còn vài phút nên nhắc cố hoàn thành nội dung; người bạn cạnh nhận thấy chiến sĩ khó đứng vững. Nếu chờ đến khi kết thúc mới cho nghỉ, thời gian phơi nóng vẫn kéo dài dù ngắn.",
+  "Khi kế hoạch sắp kết thúc nhưng đã xuất hiện triệu chứng, nên quyết định thế nào?",
+  "Bệnh do nóng có thể tiến triển nhanh. Thời gian còn lại ít không phải căn cứ để trì hoãn, nhất là khi chóng mặt và mất thăng bằng xuất hiện.",
+  "Cho dừng ngay, bảo đảm người bệnh không té ngã, hỗ trợ đến nơi mát và báo quân y. Theo dõi ý thức, hô hấp; gọi cấp cứu và làm mát nếu có dấu hiệu nguy hiểm. Cán bộ sắp xếp lại nội dung cho phù hợp.",
+  "Không chờ hết giờ mới xử trí."
+ ],
+ [
+  "Người bệnh từ chối hỗ trợ",
+  "Sau giờ thể thao, chiến sĩ Đạt nóng bừng, có lúc nói không rõ và đáp sai câu hỏi. Khi đồng đội đề nghị gọi quân y, Đạt khăng khăng bảo mình không sao và muốn về phòng tự nghỉ. Một bạn định tôn trọng ý kiến của Đạt, trong khi người khác lo Đạt không còn đánh giá đúng tình trạng bản thân. Đạt bắt đầu đi loạng choạng.",
+  "Có nên để Đạt tự về phòng không? Cần giao nhiệm vụ cho đồng đội như thế nào?",
+  "Rối loạn ý thức hoặc lời nói khi nóng có thể làm người bệnh không nhận biết được tình trạng nghiêm trọng. Đây là dấu hiệu cấp cứu, không căn cứ vào lời tự khẳng định mình khỏe.",
+  "Gọi quân y, không để Đạt một mình. Hỗ trợ đến nơi mát an toàn, làm mát tích cực, kiểm tra thở và theo dõi liên tục; không cho uống khi khả năng nuốt không an toàn. Giải thích bình tĩnh, không tranh cãi kéo dài.",
+  "Bảo vệ người bệnh khi họ không còn tự đánh giá chính xác."
+ ],
+ [
+  "Rút kinh nghiệm sau sự cố",
+  "Sau khi một chiến sĩ được bàn giao quân y vì xuất hiện dấu hiệu bệnh do nóng, đại đội tổ chức rút kinh nghiệm. Có ý kiến chỉ nhắc cá nhân lần sau uống nhiều nước hơn; người khác đề xuất xem lại điều kiện hoạt động, việc bố trí điểm nghỉ và nguồn nước, khả năng phát hiện triệu chứng ở người mới, cũng như cách liên hệ quân y. Cán bộ muốn rút kinh nghiệm thực chất mà không làm chiến sĩ ngại báo bệnh trong lần sau.",
+  "Hãy đề xuất các nội dung cần rút kinh nghiệm và biện pháp tổ chức phòng ngừa tái diễn.",
+  "Bệnh do nóng chịu tác động của cả cá nhân, môi trường và cách tổ chức hoạt động. Quy trách nhiệm cá nhân đơn thuần có thể bỏ sót nguy cơ chung và tạo tâm lý giấu triệu chứng.",
+  "Rà soát thời tiết thực tế, mức gắng sức, nơi nghỉ, nước, trang phục, khả năng thích nghi, cách nhắc báo sớm và liên hệ quân y. Xác định những việc cần điều chỉnh, phổ biến bài học chung, không công khai thông tin sức khỏe không cần thiết. Tổ chức kiểm tra phương án hỗ trợ trước các buổi hoạt động tiếp theo.",
+  "Phòng ngừa tốt cần tổ chức khoa học và văn hóa hỗ trợ đồng đội."
+ ]
+];
+const Q=[
+ [
+  "03 phút trước giờ nhận nhiệm vụ",
+  "Chiến sĩ Bảo chuẩn bị tham gia buổi dọn vệ sinh khu nhà ở. Đêm trước Bảo bị tiêu chảy, sáng nay ăn ít, miệng khô và rất mệt. Anh chưa chóng mặt nhưng ngại đề nghị cán bộ đổi nội dung vì cả tổ đã nhận phân công.",
+  "Việc nào cần làm trước khi bắt đầu công việc?",
+  [
+   "Bảo tự uống thuốc cầm tiêu chảy rồi tham gia bình thường.",
+   "Bảo báo tình trạng sức khỏe để cán bộ phối hợp quân y đánh giá, bố trí hoạt động phù hợp.",
+   "Bảo chỉ xin nghỉ nếu sau khi làm việc xuất hiện chuột rút.",
+   "Cho Bảo uống thật nhiều nước một lần rồi nhận đủ nhiệm vụ."
+  ],
+  1,
+  "Tiêu chảy, mệt và dấu hiệu mất nước làm tăng nguy cơ khi hoạt động trong nóng. Cần báo và đánh giá trước khi gắng sức, không chờ xuất hiện bệnh do nhiệt."
+ ],
+ [
+  "So sánh hai vị trí phơi chăn màn",
+  "Tổ của Trung sĩ Thái phải phơi, thu và gấp chăn màn. Sân A có nắng trực tiếp, nền xi măng tỏa nhiệt. Sân B có mái che, thông thoáng và có nước uống gần đó. Khối lượng công việc ở hai sân như nhau.",
+  "Nếu được quyền lựa chọn, phương án nào giúp giảm nguy cơ quá tải nhiệt tốt hơn?",
+  [
+   "Chọn sân A vì có nắng để làm nhanh hơn, chỉ uống nước khi hoàn thành.",
+   "Chọn sân A nhưng yêu cầu mọi người đội mũ, không cần nghỉ giữa buổi.",
+   "Chọn sân B, tổ chức nghỉ và uống nước phù hợp, theo dõi người tham gia.",
+   "Chọn sân nào cũng được vì khối lượng công việc giống nhau."
+  ],
+  2,
+  "Vị trí mát, thông thoáng và có nước dễ tiếp cận giúp hạn chế nhiệt từ môi trường. Khối lượng như nhau không có nghĩa nguy cơ nhiệt như nhau."
+ ],
+ [
+  "Một dấu hiệu khiến phải đổi cách xử trí",
+  "Trong lúc sắp xếp phòng truyền thống, chiến sĩ Cường thấy mệt và khát. Anh được đưa đến khu vực mát, vẫn nói chuyện rõ ràng. Ít phút sau, Cường không nhớ đang ở đâu và trả lời câu hỏi của đồng đội không còn đúng.",
+  "Chi tiết nào có ý nghĩa quyết định rằng đây có thể là một cấp cứu do nóng?",
+  [
+   "Cường mới uống chưa hết một cốc nước.",
+   "Cường có biểu hiện thay đổi nhận thức, không định hướng đúng nơi đang đứng.",
+   "Cường phải nghỉ trước những người khác.",
+   "Cường đã có mặt ở phòng truyền thống từ đầu buổi."
+  ],
+  1,
+  "Thay đổi nhận thức hoặc mất định hướng trong bối cảnh nóng là dấu hiệu nghiêm trọng, cần gọi quân y, làm mát ngay. Không chờ đủ các triệu chứng khác."
+ ],
+ [
+  "Đề xuất mua nước cho tổ",
+  "Trong buổi sinh hoạt tổ, chiến sĩ Toàn được giao chuẩn bị đồ uống phục vụ buổi hoạt động ngoài trời hôm sau. Một bạn đề nghị mua nước tăng lực thay nước uống; bạn khác muốn tiết kiệm thời gian bằng cách phát nước một lần trước khi ra sân.",
+  "Cách chuẩn bị nào hợp lý nhất?",
+  [
+   "Chỉ mua nước tăng lực để người tham gia tỉnh táo và đỡ mệt.",
+   "Mỗi người uống một lượng lớn trước khi ra sân, trong buổi không cần cấp thêm.",
+   "Mua đồ uống điện giải cho mọi người thay toàn bộ nước sạch.",
+   "Chuẩn bị đủ nước uống sạch dễ tiếp cận trong suốt buổi, bố trí các lần nghỉ uống nước và bổ sung điện giải phù hợp khi cần."
+  ],
+  3,
+  "Nước sạch phải dễ tiếp cận và được uống đều trong quá trình hoạt động; đồ uống điện giải có thể phù hợp với hoạt động kéo dài, nhưng không thay cho nghỉ và nước sạch."
+ ],
+ [
+  "Trang phục trong buổi tổng vệ sinh",
+  "Tại khu sân đơn vị, tổ của Khôi chuẩn bị quét lá và nhặt rác ở nơi không yêu cầu bảo hộ đặc biệt. Có người mặc thêm áo khoác dày vì nghĩ ra nhiều mồ hôi là rèn luyện tốt. Người khác thấy trời nóng nhưng vẫn chưa dám góp ý.",
+  "Nhận định nào đúng về việc mặc áo khoác dày trong môi trường nóng?",
+  [
+   "Đồ mặc dày có thể giữ nhiệt, làm tăng nguy cơ; nên dùng trang phục phù hợp quy định và điều kiện hoạt động.",
+   "Ra càng nhiều mồ hôi càng chứng tỏ cơ thể thích nghi tốt, nên mặc thêm áo.",
+   "Chỉ người mới bị ảnh hưởng, người tập thường xuyên không cần quan tâm.",
+   "Áo khoác dày khiến nước bay hơi chậm nên chắc chắn giúp làm mát."
+  ],
+  0,
+  "Lớp áo dày có thể cản trở tản nhiệt. Không cố mặc thêm để ra mồ hôi; sử dụng trang phục phù hợp và tuân thủ yêu cầu bảo hộ khi công việc cần."
+ ],
+ [
+  "Cổng doanh trại trong ngày thăm thân",
+  "Đơn vị bố trí khu đón thân nhân. Chiến sĩ Trường giúp hướng dẫn khách ở lối vào ngoài trời; khu chờ còn trống nhưng người lớn tuổi đang đứng dưới nắng do chưa có hướng dẫn. Chưa ai có biểu hiện bất thường.",
+  "Việc nào giúp phòng ngừa chủ động cho cả quân nhân và khách?",
+  [
+   "Chờ ai kêu mệt mới đưa vào khu chờ.",
+   "Bố trí khu chờ mát, thông báo chỗ uống nước, sắp xếp người thay phiên hướng dẫn và nhận biết dấu hiệu nguy hiểm.",
+   "Chỉ phát nước cho khách lớn tuổi, quân nhân không cần.",
+   "Yêu cầu mọi người đứng lâu thành hàng để giữ trật tự."
+  ],
+  1,
+  "Phòng ngừa cần giảm tiếp xúc nhiệt, tổ chức chỗ nghỉ và nước, lưu ý người có nguy cơ cao. Không đợi xảy ra triệu chứng mới điều chỉnh."
+ ],
+ [
+  "Giải thích hiện tượng quạt không đủ mát",
+  "Chiến sĩ Lợi tham gia học sử dụng máy tính trong phòng có quạt. Trời ẩm, mồ hôi trên da lâu khô. Anh hỏi vì sao vẫn thấy nóng dù quạt đang chạy và không trực tiếp phơi nắng.",
+  "Giải thích nào phù hợp nhất?",
+  [
+   "Quạt luôn làm cơ thể hết nguy cơ quá nóng dù phòng rất nóng.",
+   "Chỉ nắng chiếu vào đầu mới gây quá tải nhiệt.",
+   "Độ ẩm cao làm mồ hôi khó bay hơi; quạt không bảo đảm đủ tản nhiệt trong mọi điều kiện.",
+   "Mồ hôi lâu khô là bằng chứng chắc chắn cơ thể không mất nước."
+  ],
+  2,
+  "Bay hơi mồ hôi là một cơ chế tản nhiệt; độ ẩm cao làm hiệu quả giảm. Cần cải thiện điều kiện nhiệt, nghỉ mát và đánh giá dấu hiệu thực tế."
+ ],
+ [
+  "Chọn nội dung trên bảng tuyên truyền",
+  "Trong buổi sinh hoạt, tổ được giao làm bảng nhắc an toàn mùa nóng. Có bốn câu khẩu hiệu dự kiến; cán bộ muốn chọn câu giúp đồng đội ra quyết định đúng ngay cả khi chưa tự xác định được loại bệnh.",
+  "Nội dung nào phù hợp nhất?",
+  [
+   "Còn đổ mồ hôi thì chưa đến mức nguy hiểm.",
+   "Chỉ cần mang nước là hoàn toàn yên tâm.",
+   "Cứ tiếp tục hoạt động đến khi thấy thật sự kiệt sức.",
+   "Dừng khi có bất thường, báo quân y; nếu lú lẫn hoặc bất tỉnh, gọi cấp cứu và làm mát ngay."
+  ],
+  3,
+  "Khẩu hiệu cần khuyến khích báo sớm, không trì hoãn. Rối loạn ý thức trong nóng phải được coi là dấu hiệu cấp cứu."
+ ],
+ [
+  "Công việc lau kính nhà sinh hoạt",
+  "Trong lúc lau kính trên nền nhà, chiến sĩ Định đau đầu, khát và mệt. Anh vẫn tỉnh, nuốt được, không nôn. Đồng đội đã bàn giao công việc, đưa đến nơi mát và báo quân y. Tổ còn một chai nước mát.",
+  "Biện pháp hỗ trợ uống nước phù hợp lúc này là gì?",
+  [
+   "Cho Định uống từng ngụm nước mát nếu vẫn tỉnh hoàn toàn và nuốt an toàn; tiếp tục theo dõi.",
+   "Ép Định uống hết chai ngay để bù đủ nước.",
+   "Chỉ cho uống sau khi kết thúc toàn bộ phần việc.",
+   "Không cho uống trong mọi trường hợp bệnh liên quan đến nóng."
+  ],
+  0,
+  "Người còn tỉnh hoàn toàn, nuốt an toàn và không nôn có thể uống từng ngụm nước. Nếu ý thức thay đổi hoặc nuốt không an toàn thì không cho uống và cần cấp cứu."
+ ],
+ [
+  "Tiết mục văn nghệ ngoài sân",
+  "Đơn vị chuẩn bị hoạt động văn nghệ. Chiến sĩ Biên tham gia tập cùng nhóm, bỗng ngã xuống sau một lúc ở ngoài trời nóng. Anh không đáp lời nhưng còn thở bình thường. Không thấy dấu hiệu chấn thương rõ, nước uống và quạt ở gần; mọi người đang gọi quân y.",
+  "Phương án nào bảo vệ người bệnh tốt nhất trong khi chờ trợ giúp?",
+  [
+   "Dựng người bệnh ngồi và cho nhấp nước để nhanh tỉnh.",
+   "Gọi quân y, bảo vệ đường thở, đặt tư thế nằm nghiêng an toàn nếu không nghi chấn thương, làm mát và theo dõi thở liên tục.",
+   "Đặt nằm một mình rồi để cả nhóm tiếp tục tập.",
+   "Chỉ xoa bóp tay chân, chưa cần làm mát vì người bệnh còn thở."
+  ],
+  1,
+  "Người bất tỉnh nhưng còn thở cần cấp cứu, bảo vệ đường thở, theo dõi liên tục và làm mát khi nghi bệnh do nóng. Tuyệt đối không cho uống."
+ ],
+ [
+  "Báo cáo sự cố bằng ba câu ngắn",
+  "Tại khu sinh hoạt chung, chiến sĩ Phúc được chuyển cho quân y sau khi thấy nóng bất thường và không trả lời đúng câu hỏi. Cán bộ yêu cầu một người gọi hỗ trợ, mô tả rõ điều quan sát được thay vì tự kết luận chẩn đoán.",
+  "Câu báo cáo nào hữu ích nhất để lực lượng cấp cứu chuẩn bị tiếp nhận?",
+  [
+   "Đồng chí ấy yếu, chắc chưa uống đủ nước, nhờ đến xem.",
+   "Có người nóng, đã có người khác xử lý, cứ đến khi tiện.",
+   "Có người vừa hoạt động trong nóng, hiện lú lẫn, đang thở; chúng tôi đang làm mát tại chỗ mát, xin hỗ trợ cấp cứu ngay.",
+   "Chưa đo được nhiệt độ nên chưa rõ có cần cấp cứu hay không."
+  ],
+  2,
+  "Mô tả hoàn cảnh, dấu hiệu quan sát, tình trạng thở, biện pháp đang làm và yêu cầu cấp cứu rõ ràng. Không biến suy đoán thành kết luận."
+ ],
+ [
+  "Khắc phục một sai lầm trong buổi sơ cứu",
+  "Trong một buổi thực hành giả định, tổ được hướng dẫn làm mát người nghi đột quỵ do nóng. Một nhóm đặt túi lạnh bọc khăn lên cổ, nách và bẹn; nhóm khác chỉ che kín người bằng một tấm khăn dày rồi chờ. Người đóng vai nạn nhân được giả định đang nói lẫn.",
+  "Giải pháp nào phản ánh đúng nguyên tắc làm mát?",
+  [
+   "Chỉ che kín bằng khăn dày để người bệnh đỡ thay đổi nhiệt.",
+   "Không cần gọi cấp cứu trong khi đang làm mát.",
+   "Chỉ chườm một lần, sau đó chờ người bệnh tự tỉnh.",
+   "Gọi cấp cứu đồng thời làm mát tích cực bằng nước mát/lạnh và quạt, dùng túi lạnh bọc khăn phù hợp."
+  ],
+  3,
+  "Cần gọi cấp cứu song song với làm mát nhanh; không che kín cản tản nhiệt hoặc trông chờ một biện pháp duy nhất khi triệu chứng nghiêm trọng."
+ ],
+ [
+  "Cuộc thi chạy tiếp sức có hai phương án",
+  "Ban tổ chức dự định thi chạy tiếp sức trong hoạt động thể thao giữa các tổ. Dự báo ngày mai oi nóng, độ ẩm cao. Nơi tập có một khu nghỉ mát nhưng chưa đủ chỗ cho mọi người. Có thể chuyển sang thời điểm mát hơn hoặc điều chỉnh hình thức hoạt động.",
+  "Phương án nào thể hiện trách nhiệm bảo đảm an toàn?",
+  [
+   "Đánh giá điều kiện và chuyển giờ/điều chỉnh hình thức khi cần; chuẩn bị nước, nghỉ mát, phương án hỗ trợ y tế trước khi tổ chức.",
+   "Giữ nguyên vì kế hoạch đã thông báo, chỉ yêu cầu chạy nhanh để kết thúc sớm.",
+   "Cho từng tổ tự quyết định nghỉ và không cần đầu mối theo dõi chung.",
+   "Chỉ loại khỏi cuộc thi người đã từng bị bệnh do nóng."
+  ],
+  0,
+  "Cần ưu tiên điều chỉnh công tác tổ chức và môi trường trước, kết hợp giám sát sức khỏe và phương án cấp cứu. Không đợi sự cố thật."
+ ],
+ [
+  "Người chăm sóc cảnh quan muốn tự dùng thuốc",
+  "Chiến sĩ Quyết làm việc chăm sóc hoa, cây cảnh. Cuối buổi, anh thấy đầu nặng và nóng người, định dùng thuốc hạ sốt để đi sinh hoạt tiếp. Chưa có kết quả đánh giá của quân y, anh vẫn tỉnh nhưng buồn nôn.",
+  "Lời khuyên an toàn nhất là gì?",
+  [
+   "Uống thuốc ngay để bảo đảm tham gia sinh hoạt đúng giờ.",
+   "Dừng hoạt động, nghỉ mát, báo quân y đánh giá; không tự dùng thuốc nhằm che triệu chứng do nóng.",
+   "Chỉ cần tắm rồi hoạt động tiếp nếu thấy nhẹ người.",
+   "Dùng thuốc của người bên cạnh vì triệu chứng tương tự."
+  ],
+  1,
+  "Thuốc hạ sốt không thay thế xử trí quá tải nhiệt. Triệu chứng cần được đánh giá; không dùng thuốc tùy tiện để cố hoàn thành hoạt động."
+ ],
+ [
+  "Đánh giá điều kiện hai người cùng làm việc",
+  "Chiến sĩ Tấn ngủ đủ, ăn uống bình thường. Chiến sĩ Hậu đêm trước bị mất ngủ, sáng nay mệt và vừa trở lại hoạt động sau thời gian nghỉ. Cả hai chuẩn bị phân loại, dọn vật dụng trong khu vực nóng.",
+  "Cách bố trí và theo dõi nào hợp lý?",
+  [
+   "Chia phần việc bằng nhau và đánh giá hoàn toàn qua tiến độ.",
+   "Giao Hậu phần việc gắng sức hơn để nhanh thích nghi.",
+   "Báo tình trạng của Hậu, phối hợp đánh giá sức khỏe, điều chỉnh mức gắng sức và theo dõi phù hợp cho từng người.",
+   "Chỉ nhắc Hậu uống nước, không cần quan tâm sức khỏe trước hoạt động."
+  ],
+  2,
+  "Thể trạng, thiếu ngủ và việc quay lại hoạt động có thể làm tăng tính dễ tổn thương. Không áp dụng máy móc cùng mức gắng sức khi điều kiện sức khỏe khác nhau."
+ ],
+ [
+  "Bảo vệ thông tin sức khỏe sau sự cố",
+  "Sau khi chiến sĩ Việt được đưa đến cơ sở y tế vì có dấu hiệu bệnh do nóng, nhóm muốn đăng tên, hình ảnh và thông tin sức khỏe của Việt lên nhóm chung để lấy làm ví dụ tuyên truyền. Cán bộ muốn mọi người rút kinh nghiệm mà vẫn tôn trọng người bệnh.",
+  "Cách phổ biến bài học nào phù hợp?",
+  [
+   "Đưa toàn bộ hồ sơ sức khỏe để mọi người tự nghiên cứu.",
+   "Không cần tuyên truyền gì vì có thể ảnh hưởng người bệnh.",
+   "Chỉ nhắc tên chiến sĩ trước tập thể để làm gương.",
+   "Tổng hợp bài học về nguy cơ, tổ chức nghỉ, báo sớm và sơ cứu, không công khai thông tin sức khỏe cá nhân không cần thiết."
+  ],
+  3,
+  "Rút kinh nghiệm nên tập trung vào hành động phòng ngừa và xử trí, tạo văn hóa báo sớm; tránh làm người bệnh ngại chia sẻ tình trạng."
+ ],
+ [
+  "Chọn dấu hiệu để báo động khẩn cấp",
+  "Trong buổi thực hành nhận biết bệnh do nóng, cán bộ đưa ra bốn thẻ triệu chứng. Mỗi thẻ mô tả một người vừa ở môi trường nóng. Người học phải nhận ra trường hợp cần cấp cứu ngay, không chờ quan sát thêm.",
+  "Thẻ nào báo hiệu tình trạng nguy hiểm nhất?",
+  [
+   "Người đột ngột co giật, không đáp lời dù gọi lớn.",
+   "Người thấy khát, vẫn tỉnh và uống được nước.",
+   "Người mồ hôi nhiều nhưng nói chuyện rõ, chưa thấy khó chịu.",
+   "Người thấy hơi mỏi sau hoạt động và vẫn định hướng bình thường."
+  ],
+  0,
+  "Co giật và mất đáp ứng sau phơi nóng là dấu hiệu cấp cứu. Gọi quân y, làm mát và theo dõi hô hấp; những triệu chứng nhẹ hơn vẫn cần được lưu ý và đánh giá nếu bất thường."
+ ],
+ [
+  "Kiểm tra phương án hỗ trợ theo vai trò",
+  "Trong buổi sinh hoạt kỹ năng an toàn, đơn vị giả định có một người nghi đột quỵ do nóng, hai người trực tiếp hỗ trợ và một người có điện thoại. Mục tiêu là không trì hoãn cấp cứu, tránh cả ba người cùng chạy đi tìm quân y.",
+  "Cách phân công nào hợp lý nhất?",
+  [
+   "Cả nhóm rời người bệnh để gọi quân y trực tiếp.",
+   "Một người gọi quân y, những người còn lại đưa người bệnh đến chỗ mát an toàn, làm mát, theo dõi và báo diễn biến.",
+   "Một người cho uống nước, hai người còn lại đợi xe đến mà không theo dõi thở.",
+   "Cả nhóm cùng đo nhiệt độ trước khi gọi hỗ trợ."
+  ],
+  1,
+  "Phân công song song giúp không bỏ người bệnh một mình, không trì hoãn làm mát và duy trì liên lạc cấp cứu. Người có rối loạn ý thức không được cho uống."
+ ],
+ [
+  "Nhận định về lượng nước và mức gắng sức",
+  "Tổ chuẩn bị cho buổi lao động ngoài trời kéo dài. Người phụ trách đã có đủ nước và nghỉ giữa giờ. Một chiến sĩ cho rằng khi có đủ nước thì không còn nguy cơ bệnh do nóng, có thể tăng khối lượng công việc tùy ý.",
+  "Đánh giá nào chính xác?",
+  [
+   "Đủ nước hoàn toàn loại bỏ nguy cơ đột quỵ do nóng.",
+   "Chỉ cần uống thêm nếu tăng thời gian hoạt động, không cần đánh giá môi trường.",
+   "Nước giúp phòng mất nước nhưng không thay thế đánh giá nhiệt, cường độ, thời gian nghỉ và khả năng thích nghi.",
+   "Khi đã có chỗ nghỉ, nước không còn cần thiết."
+  ],
+  2,
+  "Phòng bệnh do nóng cần nhiều biện pháp kết hợp; đủ nước không ngăn mọi tình trạng quá tải nhiệt. Cần đánh giá tổng thể và dừng khi có dấu hiệu bất thường."
+ ],
+ [
+  "Rà soát kế hoạch trước mùa nắng nóng",
+  "Trong hội ý cuối tuần, người phụ trách muốn chọn một tiêu chí đánh giá hiệu quả công tác phòng, chống say nắng, say nóng. Tuần vừa qua không ghi nhận ca nặng, nhưng một số người báo thiếu nước và ngại dừng khi mệt. Cả tổ đề xuất những tiêu chí khác nhau.",
+  "Tiêu chí nào giúp cải thiện công tác an toàn thực chất nhất?",
+  [
+   "Chỉ căn cứ số ca đã phải chuyển viện.",
+   "Chỉ căn cứ tỷ lệ hoàn thành các nội dung huấn luyện, lao động.",
+   "Chỉ đánh giá số người tự mua nước uống cá nhân.",
+   "Kết hợp kiểm tra điều kiện nước, nghỉ mát, khả năng nhận biết, việc báo sớm và phương án cấp cứu; tiếp thu phản ánh để điều chỉnh."
+  ],
+  3,
+  "Không có ca nặng chưa chứng minh tổ chức đã phù hợp. Cần rà soát cả biện pháp phòng ngừa, dấu hiệu cảnh báo, phản ánh an toàn và mức độ sẵn sàng hỗ trợ."
+ ]
+];
+const SOURCES=[
+ [
+  "Bộ Y tế – Hướng dẫn chăm sóc sức khỏe mùa nắng nóng",
+  "https://moh.gov.vn/documents/174521/1759101/CV%2B104%2BNG%C3%80Y%2B03.4.2024%2BG%E1%BB%ACI%2BSYT%2BC%C3%81C%2BT%E1%BB%88NH%2BN%E1%BA%AENG%2BN%C3%93NG.pdf/d0d6d651-927c-48bc-a422-22caa0570eee",
+  "Nhận biết dấu hiệu và biện pháp phòng ngừa, xử trí khi nắng nóng."
+ ],
+ [
+  "CDC/NIOSH – Bệnh liên quan đến nhiệt",
+  "https://www.cdc.gov/niosh/heat-stress/about/illnesses.html",
+  "Phân biệt nhóm triệu chứng, dấu hiệu nguy hiểm, sơ cứu và chuyển tuyến."
+ ],
+ [
+  "OSHA – Bệnh do nhiệt và sơ cứu",
+  "https://www.osha.gov/heat-exposure/illness-first-aid",
+  "Làm mát khẩn cấp, theo dõi và gọi trợ giúp y tế."
+ ],
+ [
+  "OSHA – Nước uống, nghỉ ngơi, bóng râm",
+  "https://www.osha.gov/heat-exposure/water-rest-shade",
+  "Biện pháp tổ chức phòng ngừa tại nơi làm việc."
+ ],
+ [
+  "CDC – Vận động trong thời tiết nóng",
+  "https://www.cdc.gov/heat-health/risk-factors/heat-and-athletes.html",
+  "Điều chỉnh hoạt động, uống nước và theo dõi người cùng tập."
+ ]
+];
+
+const names=['Trang chủ','Kiến thức','Tình huống','Kiểm tra','Tài liệu'];
+const labels=['Kiến thức cần biết','Tình huống thực tế','Trắc nghiệm kỹ năng','Tài liệu tham khảo'];
+const counts=[P.length,R.length,Q.length,SOURCES.length];
+const colors=['#1856b5','#bd6508','#08743e','#733d90'];
+let page=0, qi=0,score=0,chosen=null;
+const c=document.querySelector('#content'),search=document.querySelector('#search');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function go(i){page=i;search.value='';search.hidden=i===3;render();window.scrollTo(0,0)}
+const sourceNote='<div class="basis"><b>Lưu ý:</b> Tình huống giả định phục vụ giáo dục kỹ năng; không thay thế đánh giá của quân y. <button class="link" onclick="go(4)">Xem tài liệu hướng dẫn</button></div>';
+function scenario(r,i){return `<article><small class="tag">Tình huống ${String(i+1).padStart(2,'0')}/${R.length} · Giả định</small><h3>${esc(r[0])}</h3><h4>Diễn biến tình huống</h4><p>${esc(r[1])}</p><div class="notice"><b>Câu hỏi đặt ra:</b> ${esc(r[2])}</div><details class="solution"><summary>Xem phân tích và hướng xử trí</summary><h4>Phân tích nguy cơ</h4><p>${esc(r[3])}</p><h4>Hướng xử trí</h4><p>${esc(r[4])}</p><div class="military"><b>Bài học rút ra:</b> ${esc(r[5])}</div>${sourceNote}</details></article>`}
+function knowledge(r,i){return `<details class="rule"><summary>${i+1}. ${esc(r[0])}</summary><article><p>${esc(r[1])}</p><div class="notice"><b>Ghi nhớ:</b> ${esc(r[2])}</div></article></details>`}
+function matches(r,q){return norm(r.flat(Infinity).join(' ')).includes(q)}
+function render(){
+ document.querySelector('#nav').innerHTML=names.map((n,i)=>`<button class="${page===i?'active':''}" aria-current="${page===i?'page':'false'}" onclick="go(${i})">${n}</button>`).join('');
+ let term=norm(search.value.trim());
+ if(page===0&&!term){
+ c.innerHTML='<h2>LỰA CHỌN NỘI DUNG TÌM HIỂU</h2><div class="grid">'+labels.map((n,i)=>`<button class="tile" style="--c:${colors[i]}" onclick="go(${i+1})"><strong>0${i+1}</strong><span><b>${n}</b><small>${counts[i]} ${i===2?'câu hỏi':i===3?'nguồn tài liệu':'nội dung'}</small></span>›</button>`).join('')+'</div><article><h3>Phương châm bảo đảm an toàn</h3><p>Chủ động phòng ngừa, không giấu triệu chứng, bảo vệ đồng đội. Dừng hoạt động khi có bất thường, báo quân y, làm mát kịp thời khi nghi bệnh do nóng.</p><p>Toàn bộ tình huống là tình huống giả định dùng để học tập và thảo luận.</p></article>';return;
+ }
+ if(page===3){
+ if(qi>=Q.length){c.innerHTML=`<article><h2>KẾT QUẢ BÀI KIỂM TRA</h2><p class="result">${score}/${Q.length} câu đúng</p><p>Điểm: ${(score/Q.length*10).toLocaleString('vi-VN',{maximumFractionDigits:1})}/10</p><p>${score===Q.length?'Rất tốt! Hãy ghi nhớ và vận dụng đúng hướng dẫn.':'Hãy ôn lại kiến thức và các tình huống để củng cố kỹ năng.'}</p><button class="primary" onclick="restartQuiz()">Làm lại</button> <button class="link" onclick="go(1)">Ôn kiến thức</button></article>`;return}
+ let r=Q[qi];
+ c.innerHTML=`<article><b>Câu ${qi+1}/${Q.length}</b><div class="quiz-progress" role="progressbar" aria-valuenow="${qi+1}" aria-valuemin="0" aria-valuemax="${Q.length}"><div style="width:${(qi+1)/Q.length*100}%"></div></div><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p><h4>${esc(r[2])}</h4>${r[3].map((o,j)=>`<button class="answer ${chosen===null?'':j===r[4]?'correct':j===chosen?'wrong':''}" ${chosen!==null?'disabled':''} onclick="choose(${j})">${'ABCD'[j]}. ${esc(o)}</button>`).join('')}${chosen===null?'':`<div class="feedback" role="status"><h4 class="${chosen===r[4]?'good':'bad'}">${chosen===r[4]?'✓ Chính xác':'✗ Chưa chính xác'}</h4><p><b>Đáp án ${'ABCD'[r[4]]}:</b> ${esc(r[3][r[4]])}</p><p>${esc(r[5])}</p></div><button class="primary" onclick="nextQuiz()" style="margin-top:12px">${qi===Q.length-1?'Xem kết quả':'Câu tiếp theo'}</button>`}</article>`;return;
+ }
+ let html='';
+ if(page===0||page===1)html+=P.map((r,i)=>matches(r,term)?knowledge(r,i):'').join('');
+ if(page===0||page===2)html+=R.map((r,i)=>matches(r,term)?scenario(r,i):'').join('');
+ if(page===4)html=SOURCES.map(r=>matches(r,term)?`<article><h3>${esc(r[0])}</h3><p>${esc(r[2])}</p><a class="source-link" href="${esc(r[1])}" target="_blank" rel="noopener noreferrer">Mở tài liệu ↗</a></article>`:'').join('');
+ c.innerHTML='<h2>'+ (page===0?'KẾT QUẢ TÌM KIẾM':labels[page-1])+'</h2>'+(html||'<article class="empty">Không tìm thấy nội dung phù hợp.</article>');
+}
+function choose(j){if(chosen!==null||qi>=Q.length)return;chosen=j;if(j===Q[qi][4])score++;render()}
+function nextQuiz(){if(chosen===null)return;qi++;chosen=null;render();window.scrollTo(0,0)}
+function restartQuiz(){qi=0;score=0;chosen=null;go(3)}
+search.addEventListener('input',render);render();
+</script>
+</body>
+</html>
